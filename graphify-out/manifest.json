@@ -6,10 +6,10 @@
     "semantic_hash": "95accc3286b8cf69f376c000c9375511"
   },
   "app/about/page.tsx": {
-    "mtime": 1794574942.184927,
-    "seen": 1794984963.882346,
-    "ast_hash": "2ca7f86bfb0aa2340e77aed48f565dd5",
-    "semantic_hash": "2ca7f86bfb0aa2340e77aed48f565dd5"
+    "mtime": 1796209380.4752126,
+    "seen": 1796209945.1082911,
+    "ast_hash": "9594441cbba9cc81e271b0531797c9fd",
+    "semantic_hash": ""
   },
   "app/brand-assets/page.tsx": {
     "mtime": 1794986426.920256,
@@ -24,10 +24,10 @@
     "semantic_hash": ""
   },
   "app/content.ts": {
-    "mtime": 1794576481.9135554,
-    "seen": 1794984963.882346,
-    "ast_hash": "ce3885fea45ee508d1aa708105a03486",
-    "semantic_hash": "ce3885fea45ee508d1aa708105a03486"
+    "mtime": 1796208402.7010746,
+    "seen": 1796209945.1083236,
+    "ast_hash": "299dbed467381d8ac8db13228062b28e",
+    "semantic_hash": ""
   },
   "app/faq-section.tsx": {
     "mtime": 1794574865.3893104,
@@ -42,16 +42,16 @@
     "semantic_hash": "f034cbe814eddf8d8c72cbe971598472"
   },
   "app/home-page.tsx": {
-    "mtime": 1794985232.5763738,
-    "seen": 1794986642.0170996,
-    "ast_hash": "1cf394975730dd4f5dfcd652653cd89a",
+    "mtime": 1796208567.9754894,
+    "seen": 1796209945.1083305,
+    "ast_hash": "79503b64ace9e5cda12250250936ae68",
     "semantic_hash": ""
   },
   "app/hyderabad/page.tsx": {
-    "mtime": 1794575135.958127,
-    "seen": 1794984963.882346,
-    "ast_hash": "495e51ddf4c767d0809b686ac0c294c4",
-    "semantic_hash": "495e51ddf4c767d0809b686ac0c294c4"
+    "mtime": 1796209380.4802115,
+    "seen": 1796209945.108334,
+    "ast_hash": "decf778f2493bded9cdde69671fb50c6",
+    "semantic_hash": ""
   },
   "app/icons.tsx": {
     "mtime": 1794574738.3375125,
@@ -66,15 +66,15 @@
     "semantic_hash": "d27ac862e6e7f10ba708238b11c990c5"
   },
   "app/layout.tsx": {
-    "mtime": 1794985615.3454182,
-    "seen": 1794986642.0170996,
-    "ast_hash": "39160167bef755ee2d8625520ef638af",
+    "mtime": 1796208398.1581564,
+    "seen": 1796209945.108348,
+    "ast_hash": "7224ead6df0e7c2ae4432e97e2d39988",
     "semantic_hash": ""
   },
   "app/manifest.ts": {
-    "mtime": 1794985615.2733884,
-    "seen": 1794986642.0170996,
-    "ast_hash": "a7a3789eb6098da50c9e1a237248f49e",
+    "mtime": 1796208754.5144215,
+    "seen": 1796209945.10835,
+    "ast_hash": "b001383fe48ab5aeb9ccb1485813cc67",
     "semantic_hash": ""
   },
   "app/page-content.tsx": {
@@ -84,10 +84,10 @@
     "semantic_hash": ""
   },
   "app/page.tsx": {
-    "mtime": 1794575515.789426,
-    "seen": 1794984963.882346,
-    "ast_hash": "ca6c75eb8e07323bc9fe22e6c09859d1",
-    "semantic_hash": "ca6c75eb8e07323bc9fe22e6c09859d1"
+    "mtime": 1796208402.7010746,
+    "seen": 1796209945.1083555,
+    "ast_hash": "3bfed03660a09f12e4ad12adde96fcfa",
+    "semantic_hash": ""
   },
   "app/process-rail.tsx": {
     "mtime": 1794574820.700676,
@@ -108,16 +108,16 @@
     "semantic_hash": "8835dafc08abf7bf1c05d3bbab32d87b"
   },
   "app/site-shell.tsx": {
-    "mtime": 1794986893.9678962,
-    "seen": 1794987036.6714544,
-    "ast_hash": "1b7a99429f671b742cafbae6487d650d",
+    "mtime": 1796208938.5840323,
+    "seen": 1796209945.1083684,
+    "ast_hash": "5a1c4c31a564e6e588d076f1c1aed8d6",
     "semantic_hash": ""
   },
   "app/sitemap.ts": {
-    "mtime": 1794579098.4112487,
-    "seen": 1794984963.882346,
-    "ast_hash": "0b02deb72066e96162f06bbda5bd8b82",
-    "semantic_hash": "0b02deb72066e96162f06bbda5bd8b82"
+    "mtime": 1796208407.0157125,
+    "seen": 1796209945.10837,
+    "ast_hash": "39b805f02e0d983ada375a6f25ac99c6",
+    "semantic_hash": ""
   },
   "app/system-visuals.tsx": {
     "mtime": 1794575672.3470068,
@@ -138,16 +138,16 @@
     "semantic_hash": "44f5726757a3c2e06e45becfcf403fed"
   },
   "next-env.d.ts": {
-    "mtime": 1794985731.281731,
-    "seen": 1794986642.0170996,
+    "mtime": 1796209870.8842645,
+    "seen": 1796209945.1083932,
     "ast_hash": "0e4a65e8b2b9aa3ed0f8957b9406bd41",
     "semantic_hash": "0e4a65e8b2b9aa3ed0f8957b9406bd41"
   },
   "next.config.ts": {
-    "mtime": 1794121449.216392,
-    "seen": 1794984963.8833556,
-    "ast_hash": "78f65c4335715ba222555bfd4b763ed9",
-    "semantic_hash": "78f65c4335715ba222555bfd4b763ed9"
+    "mtime": 1796208938.5840323,
+    "seen": 1796209945.1083953,
+    "ast_hash": "8f96abeb5ed6e540a335824f70dab6b3",
+    "semantic_hash": ""
   },
   "package.json": {
     "mtime": 1794575647.3765488,
@@ -216,9 +216,9 @@
     "semantic_hash": ""
   },
   "app/not-found.tsx": {
-    "mtime": 1794985795.9894888,
-    "seen": 1794986642.0170996,
-    "ast_hash": "dd44b1c35013d306dc834b6ca2bcf927",
+    "mtime": 1796208754.5171027,
+    "seen": 1796209945.1083517,
+    "ast_hash": "89eb014c60134f9ba0d1c59887eab15f",
     "semantic_hash": ""
   },
   "app/process-flow.tsx": {
@@ -462,9 +462,9 @@
     "semantic_hash": ""
   },
   "public/brand-assets/social/meninges-labs-social-preview-1200x630.png": {
-    "mtime": 1794574688.227,
-    "seen": 1794986642.0170996,
-    "ast_hash": "812dd6bbc2e0ab7b965dafe02735443d",
+    "mtime": 1794989167.0545118,
+    "seen": 1796209945.1084967,
+    "ast_hash": "b2edab278bc95e2e526151b63a4f9c3a",
     "semantic_hash": ""
   },
   "public/brand/meninges-labs-brand-film-poster.webp": {
@@ -492,15 +492,123 @@
     "semantic_hash": ""
   },
   "public/images/meninges-labs-ai-agency-social-preview.png": {
-    "mtime": 1794574688.813,
-    "seen": 1794986642.0170996,
-    "ast_hash": "812dd6bbc2e0ab7b965dafe02735443d",
+    "mtime": 1794989167.0545118,
+    "seen": 1796209945.1085236,
+    "ast_hash": "b2edab278bc95e2e526151b63a4f9c3a",
     "semantic_hash": ""
   },
   "public/images/meninges-labs-favicon.png": {
     "mtime": 1794574686.978,
     "seen": 1794986642.0170996,
     "ast_hash": "9275b4ccde71b20369278d541e226b1a",
+    "semantic_hash": ""
+  },
+  "app/ai-voice-agents/page.tsx": {
+    "mtime": 1796208600.2372515,
+    "seen": 1796209945.1082966,
+    "ast_hash": "35a79830dc6a5f261d3a81093642edd7",
+    "semantic_hash": ""
+  },
+  "app/book-a-demo/page.tsx": {
+    "mtime": 1796208737.8548841,
+    "seen": 1796209945.1082997,
+    "ast_hash": "aa580d57b976e618597f8cdc1218c88d",
+    "semantic_hash": ""
+  },
+  "app/contact/page.tsx": {
+    "mtime": 1796208723.6425645,
+    "seen": 1796209945.1083212,
+    "ast_hash": "091e1346bef97f52cf28b571535fb26b",
+    "semantic_hash": ""
+  },
+  "app/how-it-works/page.tsx": {
+    "mtime": 1796209380.4715288,
+    "seen": 1796209945.1083324,
+    "ast_hash": "6cbaca3345091041f80d40fec296c3cb",
+    "semantic_hash": ""
+  },
+  "app/industries/[slug]/page.tsx": {
+    "mtime": 1796208600.2422767,
+    "seen": 1796209945.108338,
+    "ast_hash": "0e57e7ea97c1700bd3eb491e59d607d5",
+    "semantic_hash": ""
+  },
+  "app/industries/page.tsx": {
+    "mtime": 1796208669.3761964,
+    "seen": 1796209945.10834,
+    "ast_hash": "7fe771ce6f0ebdfbaa8c9ef1576c0767",
+    "semantic_hash": ""
+  },
+  "app/integrations/page.tsx": {
+    "mtime": 1796208600.2397518,
+    "seen": 1796209945.1083415,
+    "ast_hash": "0c4daf21ea2ff8f8566315cf2cf7fe7f",
+    "semantic_hash": ""
+  },
+  "app/languages/page.tsx": {
+    "mtime": 1796209708.5475147,
+    "seen": 1796209945.1083434,
+    "ast_hash": "991bab7f18dedc06594f40b700b56fee",
+    "semantic_hash": ""
+  },
+  "app/voice-content.ts": {
+    "mtime": 1796208754.5102384,
+    "seen": 1796209945.1083786,
+    "ast_hash": "c6f1375c0f43b43cfd1eb62121b77b10",
+    "semantic_hash": ""
+  },
+  "app/voice-cta.tsx": {
+    "mtime": 1796208656.392721,
+    "seen": 1796209945.1083803,
+    "ast_hash": "28082e45e55e3d7355c437a98d29c96a",
+    "semantic_hash": ""
+  },
+  "app/voice-faq.tsx": {
+    "mtime": 1796208359.2705164,
+    "seen": 1796209945.1083825,
+    "ast_hash": "907af8ed2d3da53bc2e5ac6de2cfb994",
+    "semantic_hash": ""
+  },
+  "app/voice-hero.tsx": {
+    "mtime": 1796208653.032753,
+    "seen": 1796209945.1083844,
+    "ast_hash": "d486623700320a4224a4d71d440a3edc",
+    "semantic_hash": ""
+  },
+  "app/voice-interactive.tsx": {
+    "mtime": 1796208567.8832254,
+    "seen": 1796209945.1083858,
+    "ast_hash": "c8854bd046b18c5385bee32b47f667d4",
+    "semantic_hash": ""
+  },
+  "app/voice-page.tsx": {
+    "mtime": 1796209392.8426268,
+    "seen": 1796209945.1083875,
+    "ast_hash": "c528a9333bd12441c4abc22542859076",
+    "semantic_hash": ""
+  },
+  "app/voice-receptionists/page.tsx": {
+    "mtime": 1796208600.2350245,
+    "seen": 1796209945.1083891,
+    "ast_hash": "a9f116f63e7174c46b7c96ca6a28bc79",
+    "semantic_hash": ""
+  },
+  "app/voice-visuals.tsx": {
+    "mtime": 1796208338.7732759,
+    "seen": 1796209945.1083908,
+    "ast_hash": "7f894818bb94f7aab81533ad289a5902",
+    "semantic_hash": ""
+  },
+  "REBUILD_PROGRESS.md": {
+    "mtime": 1796209754.15261,
+    "seen": 1796209945.1084127,
+    "ast_hash": "cdfd1f27bd5faabf86fa394671c96aa3",
+    "semantic_hash": ""
+  },
+  "public/images/meninges-labs-voice-ai-social-preview.png": {
+    "mtime": 1796208783.8100934,
+    "seen": 1796209945.1085289,
+    "ast_hash": "17b9dd9af66e9be53b6716f37d01832f",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -4,82 +4,39 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { contactDetails, socialLinks } from "./content";
-import { Icon, type IconName } from "./icons";
-
-const capabilities: { slug: string; label: string; copy: string; icon: IconName }[] = [
-  { slug: "digital-engineering", label: "Digital Engineering", copy: "Websites, SaaS and connected software.", icon: "code" },
-  { slug: "search-intelligence", label: "Search Intelligence", copy: "SEO, AEO and GEO foundations.", icon: "search" },
-  { slug: "performance-marketing", label: "Performance Marketing", copy: "Campaigns wired to the enquiry path.", icon: "chart" },
-  { slug: "ai-automation", label: "AI & Automation", copy: "Workflows with human oversight.", icon: "workflow" },
-  { slug: "growth-intelligence", label: "Growth Intelligence", copy: "Diagnosis, priorities and roadmaps.", icon: "compass" },
-];
+import { company, industryLinks, solutionLinks, whatsappLink } from "./voice-content";
+import { Icon } from "./icons";
 
 const nav = [
-  { href: "/industries", label: "Industries" },
-  { href: "/work", label: "Work" },
+  { href: "/languages", label: "Languages" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/integrations", label: "Integrations" },
   { href: "/about", label: "About" },
-  { href: "/founder", label: "Founder" },
-  { href: "/insights", label: "Insights" },
+  { href: "/contact", label: "Contact" },
 ];
 
-const menuGroups = [
-  {
-    label: "Capabilities",
-    links: [
-      { href: "/services", label: "All capabilities", note: "The connected practice" },
-      ...capabilities.map((item) => ({ href: `/${item.slug}`, label: item.label, note: item.copy })),
-    ],
-  },
-  {
-    label: "Company",
-    links: [
-      { href: "/about", label: "About", note: "The practice and the idea" },
-      { href: "/founder", label: "Founder's Desk", note: "A note from Aakif" },
-      { href: "/work", label: "Work", note: "Concept studies" },
-      { href: "/insights", label: "Insights", note: "Writing in preparation" },
-    ],
-  },
-  {
-    label: "Focus & contact",
-    links: [
-      { href: "/industries", label: "Industries", note: "Where the work fits" },
-      { href: "/hyderabad", label: "Hyderabad", note: "Local context, remote-first" },
-      { href: "/contact", label: "Contact", note: "Start a conversation" },
-      { href: "/brand-assets", label: "Brand Assets", note: "The approved identity" },
-    ],
-  },
-];
-
-const processSteps = ["Discover", "Architect", "Engineer", "Integrate", "Optimise"];
+type Dropdown = "solutions" | "industries" | null;
 
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [dropdown, setDropdown] = useState<Dropdown>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const megaRef = useRef<HTMLDivElement>(null);
-  const megaButton = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const closeButton = useRef<HTMLButtonElement>(null);
-
-  const isCapability = capabilities.some((item) => `/${item.slug}` === pathname);
 
   useEffect(() => {
-    setMegaOpen(false);
+    setDropdown(null);
     setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!megaOpen) return;
+    if (!dropdown) return;
     const onPointer = (event: PointerEvent) => {
-      if (!megaRef.current?.contains(event.target as Node)) setMegaOpen(false);
+      if (!navRef.current?.contains(event.target as Node)) setDropdown(null);
     };
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMegaOpen(false);
-        megaButton.current?.focus();
-      }
+      if (event.key === "Escape") setDropdown(null);
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -87,11 +44,10 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [megaOpen]);
+  }, [dropdown]);
 
   useEffect(() => {
     document.body.classList.toggle("menu-open", menuOpen);
-    if (menuOpen) closeButton.current?.focus();
     return () => document.body.classList.remove("menu-open");
   }, [menuOpen]);
 
@@ -102,82 +58,83 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
+      <a className="skip-link" href="#main">Skip to content</a>
 
-      <header className="sh-header">
-        <div className="v2-wrap sh-inner">
-          <Link className="sh-brand" href="/" aria-label="MENINGES LABS home">
-            <img
-              className="sh-brand-plate"
-              src="/brand-assets/logos/meninges-labs-lockup-orange.png"
-              alt="MENINGES LABS"
-              width="1800"
-              height="600"
-            />
+      <header className="ml-header">
+        <div className="ml-wrap ml-header-inner">
+          <Link className="ml-brand" href="/" aria-label="Meninges Labs home">
+            <img src="/brand-assets/logos/meninges-labs-lockup-ink.png" alt="Meninges Labs" width="1600" height="217" />
           </Link>
 
-          <nav className="sh-nav" aria-label="Primary">
-            <div className="sh-mega-wrap" ref={megaRef}>
+          <nav className="ml-nav" aria-label="Primary" ref={navRef}>
+            <div className="ml-nav-drop">
               <button
-                ref={megaButton}
                 type="button"
-                className={`sh-link sh-mega-trigger ${megaOpen ? "is-open" : ""}`}
-                aria-expanded={megaOpen}
-                aria-controls="services-mega"
-                aria-current={pathname === "/services" || isCapability ? "page" : undefined}
-                onClick={() => setMegaOpen((value) => !value)}
+                className={`ml-nav-link ${dropdown === "solutions" || pathname === "/voice-receptionists" || pathname === "/ai-voice-agents" ? "is-active" : ""}`}
+                aria-expanded={dropdown === "solutions"}
+                aria-controls="solutions-menu"
+                onClick={() => setDropdown((value) => (value === "solutions" ? null : "solutions"))}
               >
-                Services
-                <Icon name="chevron-down" size={14} className="sh-chevron" />
+                Voice solutions <Icon name="chevron-down" size={13} />
               </button>
-
               <AnimatePresence>
-                {megaOpen ? (
+                {dropdown === "solutions" ? (
                   <motion.div
-                    id="services-mega"
-                    className="sh-mega"
-                    initial={reduced ? false : { opacity: 0, y: -8 }}
+                    id="solutions-menu"
+                    className="ml-dropdown is-wide"
+                    initial={reduced ? false : { opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
                   >
-                    <div className="v2-wrap sh-mega-inner">
-                      <div className="sh-mega-main">
-                        <p className="sh-mega-label">Capabilities / 05</p>
-                        <div className="sh-mega-grid">
-                          {capabilities.map((item, index) => (
-                            <Link className="sh-mega-link" href={`/${item.slug}`} key={item.slug}>
-                              <span className="sh-mega-icon">
-                                <Icon name={item.icon} size={19} />
-                              </span>
-                              <span className="sh-mega-copy">
-                                <span className="sh-mega-number">{String(index + 1).padStart(2, "0")}</span>
-                                <b>{item.label}</b>
-                                <small>{item.copy}</small>
-                              </span>
-                              <Icon name="arrow-up-right" size={16} />
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="sh-mega-feature">
-                        <span className="sh-mega-label">How we work</span>
-                        <b>From a business constraint to a connected system.</b>
-                        <ol className="sh-mega-process">
-                          {processSteps.map((step, index) => (
-                            <li key={step}>
-                              <span>{String(index + 1).padStart(2, "0")}</span>
-                              {step}
-                            </li>
-                          ))}
-                        </ol>
-                        <Link className="sh-mega-all" href="/services">
-                          Explore the practice <Icon name="arrow-right" size={16} />
+                    <p className="ml-dropdown-label">What the agent can do</p>
+                    <div className="ml-dropdown-grid">
+                      {solutionLinks.map((item, index) => (
+                        <Link href={item.href} key={item.href} onClick={() => setDropdown(null)}>
+                          <span>{String(index + 1).padStart(2, "0")}</span>
+                          <b>{item.label}</b>
+                          <small>{item.note}</small>
                         </Link>
-                      </div>
+                      ))}
+                    </div>
+                    <div className="ml-dropdown-foot">
+                      <Link href="/voice-receptionists" onClick={() => setDropdown(null)}>Voice receptionists <Icon name="arrow-up-right" size={14} /></Link>
+                      <Link href="/ai-voice-agents" onClick={() => setDropdown(null)}>All voice agent capabilities <Icon name="arrow-up-right" size={14} /></Link>
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </div>
+
+            <div className="ml-nav-drop">
+              <button
+                type="button"
+                className={`ml-nav-link ${dropdown === "industries" || pathname.startsWith("/industries") ? "is-active" : ""}`}
+                aria-expanded={dropdown === "industries"}
+                aria-controls="industries-menu"
+                onClick={() => setDropdown((value) => (value === "industries" ? null : "industries"))}
+              >
+                Industries <Icon name="chevron-down" size={13} />
+              </button>
+              <AnimatePresence>
+                {dropdown === "industries" ? (
+                  <motion.div
+                    id="industries-menu"
+                    className="ml-dropdown"
+                    initial={reduced ? false : { opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    <p className="ml-dropdown-label">Industry call flows</p>
+                    {industryLinks.map((item) => (
+                      <Link href={item.href} key={item.href} onClick={() => setDropdown(null)}>
+                        <b>{item.label}</b>
+                        <small>{item.note}</small>
+                      </Link>
+                    ))}
+                    <div className="ml-dropdown-foot">
+                      <Link href="/industries" onClick={() => setDropdown(null)}>All industries <Icon name="arrow-up-right" size={14} /></Link>
                     </div>
                   </motion.div>
                 ) : null}
@@ -185,31 +142,25 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {nav.map((item) => (
-              <Link
-                className="sh-link"
-                href={item.href}
-                key={item.href}
-                aria-current={pathname === item.href ? "page" : undefined}
-              >
+              <Link className={`ml-nav-link ${pathname === item.href ? "is-active" : ""}`} href={item.href} key={item.href}>
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="sh-actions">
-            <Link className="v2-btn v2-btn-primary sh-cta" href="/contact">
-              Start a conversation <Icon name="arrow-up-right" size={16} />
+          <div className="ml-header-actions">
+            <Link className="ml-btn ml-btn-primary ml-header-cta" href="/book-a-demo">
+              Book a demo <Icon name="arrow-up-right" size={15} />
             </Link>
             <button
               ref={menuButton}
               type="button"
-              className="sh-menu-trigger"
+              className="ml-menu-button"
               aria-expanded={menuOpen}
-              aria-controls="site-navigation"
+              aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
             >
-              <Icon name="menu" size={18} />
-              <span>Menu</span>
+              <Icon name="menu" size={18} /> Menu
             </button>
           </div>
         </div>
@@ -218,15 +169,15 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <AnimatePresence>
         {menuOpen ? (
           <motion.div
-            id="site-navigation"
-            className="sh-overlay"
+            id="mobile-menu"
+            className="ml-mobile"
             role="dialog"
             aria-modal="true"
-            aria-label="Explore MENINGES LABS"
+            aria-label="Meninges Labs navigation"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2 }}
             onKeyDown={(event) => {
               if (event.key === "Escape") closeMenu();
               if (event.key !== "Tab") return;
@@ -242,66 +193,47 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               }
             }}
           >
-            <div className="v2-wrap sh-overlay-top">
-              <Link className="sh-overlay-brand" href="/" onClick={() => setMenuOpen(false)} aria-label="MENINGES LABS home">
-                <img
-                  src="/brand-assets/logos/meninges-labs-lockup-white.png"
-                  alt="MENINGES LABS"
-                  width="1600"
-                  height="217"
-                />
+            <div className="ml-wrap ml-mobile-top">
+              <Link href="/" onClick={closeMenu} aria-label="Meninges Labs home">
+                <img src="/brand-assets/logos/meninges-labs-lockup-white.png" alt="Meninges Labs" width="1600" height="217" />
               </Link>
-              <button ref={closeButton} type="button" className="sh-overlay-close" onClick={closeMenu}>
-                Close <Icon name="close" size={18} />
-              </button>
+              <button type="button" onClick={closeMenu} autoFocus>Close <Icon name="close" size={18} /></button>
             </div>
 
-            <div className="v2-wrap sh-overlay-body">
-              <div className="sh-overlay-nav">
-                {menuGroups.map((group) => (
-                  <div className="sh-overlay-group" key={group.label}>
-                    <p className="sh-overlay-label">{group.label}</p>
-                    {group.links.map((link) => (
-                      <Link
-                        href={link.href}
-                        key={link.href}
-                        className="sh-overlay-link"
-                        onClick={() => setMenuOpen(false)}
-                      >
-                        <span>{link.label}</span>
-                        <small>{link.note}</small>
-                        <Icon name="arrow-up-right" size={18} />
-                      </Link>
-                    ))}
-                  </div>
+            <div className="ml-wrap ml-mobile-body">
+              <div className="ml-mobile-group">
+                <p>Voice solutions</p>
+                {solutionLinks.slice(0, 2).map((item) => (
+                  <Link href={item.href} key={item.href} onClick={closeMenu}>
+                    <span>{item.label}</span><small>{item.note}</small><Icon name="arrow-up-right" size={17} />
+                  </Link>
+                ))}
+                <Link href="/ai-voice-agents#capabilities" onClick={closeMenu}><span>All capabilities</span><Icon name="arrow-up-right" size={17} /></Link>
+              </div>
+              <div className="ml-mobile-group">
+                <p>Industries</p>
+                {industryLinks.map((item) => (
+                  <Link href={item.href} key={item.href} onClick={closeMenu}>
+                    <span>{item.label}</span><Icon name="arrow-up-right" size={17} />
+                  </Link>
                 ))}
               </div>
-
-              <aside className="sh-overlay-side">
-                <img
-                  className="sh-overlay-mark"
-                  src="/brand-assets/logos/meninges-labs-monogram-orange.png"
-                  alt=""
-                  width="828"
-                  height="485"
-                />
-                <p className="sh-overlay-tagline">Engineering Systems.<br />Elevating Businesses.</p>
-                <div className="sh-overlay-contact">
-                  <a href={contactDetails.email}>info@meningeslabs.com</a>
-                  <a href={contactDetails.tel}>{contactDetails.phone}</a>
-                  <a href={socialLinks[0].href} target="_blank" rel="noreferrer">
-                    Instagram <Icon name="arrow-up-right" size={13} />
-                  </a>
-                </div>
-                <Link className="v2-btn v2-btn-primary" href="/contact" onClick={() => setMenuOpen(false)}>
-                  Start a conversation <Icon name="arrow-up-right" size={16} />
-                </Link>
-              </aside>
+              <div className="ml-mobile-group">
+                <p>Company</p>
+                {nav.map((item) => (
+                  <Link href={item.href} key={item.href} onClick={closeMenu}>
+                    <span>{item.label}</span><Icon name="arrow-up-right" size={17} />
+                  </Link>
+                ))}
+                <Link href="/contact" onClick={closeMenu}><span>Contact</span><Icon name="arrow-up-right" size={17} /></Link>
+              </div>
             </div>
 
-            <div className="v2-wrap sh-overlay-foot">
-              <span>Hyderabad, India · Remote-first</span>
-              <span>MENINGES LABS © {new Date().getFullYear()}</span>
+            <div className="ml-wrap ml-mobile-foot">
+              <a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp {company.whatsapp}</a>
+              <a href={company.emailHref}>{company.email}</a>
+              <Link className="ml-btn ml-btn-light" href="/book-a-demo" onClick={closeMenu}>Book a demo <Icon name="arrow-up-right" size={16} /></Link>
+              <small>{company.udyamLine}</small>
             </div>
           </motion.div>
         ) : null}
@@ -309,67 +241,51 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
       {children}
 
-      <footer className="sh-footer">
-        <div className="v2-wrap sh-footer-top">
-          <div className="sh-footer-brand">
-            <img
-              className="sh-footer-lockup"
-              src="/brand-assets/logos/meninges-labs-lockup-tagline-white.png"
-              alt="MENINGES LABS — Engineering Systems. Elevating Businesses."
-              width="1800"
-              height="263"
-              loading="lazy"
-            />
+      <footer className="ml-footer">
+        <div className="ml-wrap ml-footer-top">
+          <div className="ml-footer-brand">
+            <img src="/brand-assets/logos/meninges-labs-lockup-tagline-white.png" alt="Meninges Labs — Every business conversation deserves an intelligent answer." width="1800" height="263" loading="lazy" />
             <p>
-              A digital engineering and growth partner connecting software, applied AI, automation, search and
-              performance around the way a business actually works.
+              India-focused AI voice receptionists and voice agents for businesses. Answer calls, manage enquiries and
+              keep conversations moving.
             </p>
-            <span className="sh-footer-location">
-              <Icon name="pin" size={15} /> Hyderabad, India · Remote-first
-            </span>
+            <span><Icon name="pin" size={14} /> {company.location} · Serving businesses across India</span>
           </div>
 
-          <div className="sh-footer-col">
-            <p>Explore</p>
-            <Link href="/services">Services</Link>
-            <Link href="/industries">Industries</Link>
-            <Link href="/work">Work</Link>
-            <Link href="/insights">Insights</Link>
+          <div className="ml-footer-col">
+            <p>Voice solutions</p>
+            <Link href="/voice-receptionists">Voice receptionists</Link>
+            <Link href="/ai-voice-agents">AI voice agents</Link>
+            <Link href="/languages">Languages</Link>
+            <Link href="/integrations">Integrations</Link>
           </div>
 
-          <div className="sh-footer-col">
-            <p>Capabilities</p>
-            {capabilities.map((item) => (
-              <Link href={`/${item.slug}`} key={item.slug}>
-                {item.label}
-              </Link>
-            ))}
+          <div className="ml-footer-col">
+            <p>Industries</p>
+            {industryLinks.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
+            <Link href="/industries">All industries</Link>
           </div>
 
-          <div className="sh-footer-col">
+          <div className="ml-footer-col">
             <p>Company</p>
             <Link href="/about">About</Link>
-            <Link href="/founder">Founder</Link>
-            <Link href="/hyderabad">Hyderabad</Link>
-            <Link href="/brand-assets">Brand assets</Link>
+            <Link href="/how-it-works">How it works</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/book-a-demo">Book a demo</Link>
           </div>
 
-          <div className="sh-footer-col sh-footer-contact">
+          <div className="ml-footer-col ml-footer-contact">
             <p>Start a conversation</p>
-            <a href={contactDetails.email}>info@meningeslabs.com</a>
-            <a href={contactDetails.tel}>{contactDetails.phone}</a>
-            <a href={socialLinks[0].href} target="_blank" rel="noreferrer">
-              Instagram <Icon name="arrow-up-right" size={12} />
-            </a>
-            <Link className="sh-footer-cta" href="/contact">
-              Discuss a project <Icon name="arrow-up-right" size={15} />
-            </Link>
+            <a href={company.emailHref}>{company.email}</a>
+            <a href={company.phoneHref}>{company.phone}</a>
+            <a href={whatsappLink()} target="_blank" rel="noreferrer">WhatsApp {company.whatsapp}</a>
+            <span className="ml-footer-udyam">{company.udyamLine}<br /><code>{company.udyam}</code></span>
           </div>
         </div>
 
-        <div className="v2-wrap sh-footer-bottom">
-          <span>© {new Date().getFullYear()} MENINGES LABS</span>
-          <span className="sh-footer-motto">Engineering Systems. Elevating Businesses.</span>
+        <div className="ml-wrap ml-footer-bottom">
+          <span>© {new Date().getFullYear()} Meninges Labs</span>
+          <span>Every business conversation deserves an intelligent answer.</span>
           <a href="#main">Back to top ↑</a>
         </div>
       </footer>

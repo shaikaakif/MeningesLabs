@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MENINGES LABS — Digital Engineering & Growth Partner",
-    short_name: "MENINGES LABS",
+    name: "Meninges Labs — Multilingual AI Voice Receptionists",
+    short_name: "Meninges Labs",
     description:
-      "MENINGES LABS engineers connected digital systems for business growth: websites, SaaS, applied AI, automation, search intelligence and performance marketing.",
+      "Multilingual AI voice receptionists and voice agents that help Indian businesses answer calls, manage enquiries and serve customers.",
     start_url: "/",
     display: "standalone",
     background_color: "#FFF4E6",

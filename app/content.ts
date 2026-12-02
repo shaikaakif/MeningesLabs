@@ -20,9 +20,9 @@ export const routes: Route[] = [
 
 export const socialLinks: { label: string; href: string }[] = [{ label: "Instagram", href: "https://www.instagram.com/meningeslabs/" }];
 export const contactDetails = {
-  phone: "+91 7671979762",
-  tel: "tel:+917671979762",
-  whatsapp: `https://wa.me/917671979762?text=${encodeURIComponent("Hello MENINGES LABS! I'd like to talk through a software, AI, automation or digital growth requirement.")}`,
+  phone: "080 6426 4953",
+  tel: "tel:+918064264953",
+  whatsapp: `https://wa.me/919396312932?text=${encodeURIComponent("Hello Meninges Labs! I'd like to book an AI voice agent demo.")}`,
   email: "mailto:info@meningeslabs.com",
 };
 

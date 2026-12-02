@@ -1,17 +1,17 @@
-# Graph Report - MeningesLabs-Website  (2026-11-18)
+# Graph Report - MeningesLabs-Website  (2026-12-02)
 
 ## Corpus Check
-- 36 files · ~49,618 words
+- 52 files · ~60,879 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: .ico 3, .css 2, (none) 1)
+- Unclassified: 7 file(s) not represented in the graph (top: .css 3, .ico 3, (none) 1)
 
 ## Summary
-- 228 nodes · 525 edges · 11 communities (9 shown, 2 thin omitted)
+- 306 nodes · 750 edges · 10 communities (8 shown, 2 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `538a2c02`
+- Built from commit: `602af571`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,61 +19,60 @@
 - package.json
 - page-content.tsx
 - Icon
-- content.ts
+- voice-content.ts
 - icons.tsx
 - generate-brand-assets.mjs
 - compilerOptions
 - next
-- showcase.tsx
 
 ## God Nodes (most connected - your core abstractions)
-1. `Icon()` - 61 edges
-2. `PageVisual()` - 23 edges
-3. `next` - 22 edges
-4. `compilerOptions` - 16 edges
-5. `react` - 15 edges
-6. `PageContent()` - 14 edges
-7. `SectionHead()` - 13 edges
-8. `ClosingCTA()` - 12 edges
-9. `HomePage()` - 12 edges
-10. `PageHero()` - 11 edges
+1. `Icon()` - 86 edges
+2. `next` - 36 edges
+3. `PageVisual()` - 19 edges
+4. `react` - 17 edges
+5. `VoiceFAQ()` - 16 edges
+6. `compilerOptions` - 16 edges
+7. `whatsappLink()` - 15 edges
+8. `VoicePage()` - 14 edges
+9. `CallVisual()` - 14 edges
+10. `PageContent()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `RoutePage()` --calls--> `PageContent()`  [EXTRACTED]
-  app/[slug]/page.tsx → app/page-content.tsx
-- `NotFound()` --calls--> `Icon()`  [EXTRACTED]
-  app/not-found.tsx → app/icons.tsx
+- `ConnectSystem()` --calls--> `Icon()`  [EXTRACTED]
+  app/connect-system.tsx → app/icons.tsx
 - `ProcessRail()` --calls--> `Icon()`  [EXTRACTED]
   app/process-rail.tsx → app/icons.tsx
 - `Transformation()` --calls--> `Icon()`  [EXTRACTED]
   app/transformation.tsx → app/icons.tsx
-- `SiteShell()` --calls--> `Icon()`  [EXTRACTED]
-  app/site-shell.tsx → app/icons.tsx
+- `AboutPage()` --calls--> `Icon()`  [EXTRACTED]
+  app/about/page.tsx → app/icons.tsx
+- `Page()` --calls--> `VoicePage()`  [EXTRACTED]
+  app/ai-voice-agents/page.tsx → app/voice-page.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (11 total, 2 thin omitted)
+## Communities (10 total, 2 thin omitted)
 
 ### Community 0 - "package.json"
-Cohesion: 0.07
-Nodes (34): metadata, RootLayout(), viewport, SiteShell(), dependencies, @fontsource/allura@^5.3.0, @fontsource/geist@^5.3.0, @fontsource/geist-mono@^5.3.0 (+26 more)
+Cohesion: 0.06
+Nodes (39): metadata, RootLayout(), viewport, Dropdown, nav, SiteShell(), industryLinks, solutionLinks (+31 more)
 
 ### Community 1 - "page-content.tsx"
-Cohesion: 0.15
-Nodes (29): AboutPage(), capabilities, metadata, problems, Asset, assets, BrandAssetsPage(), metadata (+21 more)
+Cohesion: 0.10
+Nodes (37): Asset, assets, BrandAssetsPage(), metadata, rules, ContactBrief(), ContactCTA(), Card (+29 more)
 
 ### Community 2 - "Icon"
-Cohesion: 0.20
-Nodes (23): Icon(), AboutVisual(), AutomationMock(), AutomationVisual(), BrandVisual(), BrowserMock(), CampaignMock(), CampaignVisual() (+15 more)
+Cohesion: 0.12
+Nodes (35): CapabilityExplorer(), Icon(), metadata, NotFound(), AiPreview(), AnalyticsPreview(), BrowserBar(), items (+27 more)
 
-### Community 3 - "content.ts"
-Cohesion: 0.10
-Nodes (19): Card, contactDetails, FAQ, FAQGroup, faqGroups, Page, pages, Route (+11 more)
+### Community 3 - "voice-content.ts"
+Cohesion: 0.07
+Nodes (58): AboutPage(), metadata, principles, agenda, BookDemoPage(), metadata, ContactPage(), faq (+50 more)
 
 ### Community 4 - "icons.tsx"
-Cohesion: 0.09
-Nodes (28): BrandFilm(), formatTime(), capabilities, CapabilityExplorer(), ConnectSystem(), links, nodes, ContactBrief() (+20 more)
+Cohesion: 0.11
+Nodes (20): BrandFilm(), formatTime(), capabilities, ConnectSystem(), links, nodes, IconName, paths (+12 more)
 
 ### Community 5 - "generate-brand-assets.mjs"
 Cohesion: 0.16
@@ -84,12 +83,8 @@ Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
 ### Community 7 - "next"
-Cohesion: 0.20
-Nodes (4): metadata, NotFound(), nextConfig, next
-
-### Community 10 - "showcase.tsx"
-Cohesion: 0.38
-Nodes (9): AiPreview(), AnalyticsPreview(), BrowserBar(), items, PlatformPreview(), Preview(), Showcase(), WebsitePreview() (+1 more)
+Cohesion: 0.12
+Nodes (15): metadata, Page(), generateMetadata(), industrySlugs, Page(), metadata, Page(), pages (+7 more)
 
 ## Knowledge Gaps
 - **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -97,17 +92,17 @@ Nodes (9): AiPreview(), AnalyticsPreview(), BrowserBar(), items, PlatformPreview
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `package.json`, `page-content.tsx`, `Icon`, `content.ts`, `icons.tsx`, `showcase.tsx`?**
-  _High betweenness centrality (0.206) - this node is a cross-community bridge._
+- **Why does `Icon()` connect `Icon` to `package.json`, `page-content.tsx`, `voice-content.ts`, `icons.tsx`, `next`?**
+  _High betweenness centrality (0.244) - this node is a cross-community bridge._
 - **Should `package.json` be split into smaller, more focused modules?**
-  _Cohesion score 0.07112375533428165 - nodes in this community are weakly interconnected._
-- **Why does `Icon()` connect `Icon` to `package.json`, `page-content.tsx`, `content.ts`, `icons.tsx`, `next`, `showcase.tsx`?**
-  _High betweenness centrality (0.169) - this node is a cross-community bridge._
-- **Should `content.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.10153846153846154 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `icons.tsx` to `package.json`, `page-content.tsx`, `showcase.tsx`, `content.ts`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
-- **Should `icons.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.0931174089068826 - nodes in this community are weakly interconnected._
-- **Should `compilerOptions` be split into smaller, more focused modules?**
-  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05858585858585859 - nodes in this community are weakly interconnected._
+- **Why does `next` connect `next` to `package.json`, `page-content.tsx`, `Icon`, `voice-content.ts`, `icons.tsx`?**
+  _High betweenness centrality (0.243) - this node is a cross-community bridge._
+- **Should `page-content.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.09574468085106383 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `icons.tsx` to `package.json`, `page-content.tsx`, `Icon`, `voice-content.ts`?**
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Should `Icon` be split into smaller, more focused modules?**
+  _Cohesion score 0.11948790896159317 - nodes in this community are weakly interconnected._
+- **Should `voice-content.ts` be split into smaller, more focused modules?**
+  _Cohesion score 0.06918918918918919 - nodes in this community are weakly interconnected._

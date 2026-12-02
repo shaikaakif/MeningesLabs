@@ -1,219 +1,190 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import FAQSection from "../faq-section";
-import Reveal from "../reveal";
-import { PageVisual } from "../system-visuals";
-import { ClosingCTA, PageHero, SectionHead, Statement } from "../ui";
+import { company } from "../voice-content";
+import VoiceHero from "../voice-hero";
+import VoiceCTA from "../voice-cta";
+import { CompanyStrip } from "../voice-visuals";
 import { Icon } from "../icons";
 
-const pageUrl = "https://meningeslabs.com/about";
-const shareImage = "/images/meninges-labs-ai-agency-social-preview.png";
-const pageDescription =
-  "MENINGES LABS is a digital engineering and growth partner — not a medical organisation. Learn how we connect software, AI, automation, search and growth into practical systems.";
+const path = "/about";
+const title = "About Meninges Labs | Multilingual AI Voice Agents India";
+const description =
+  "Meninges Labs is a Hyderabad-based, Udyam registered MSME building multilingual AI voice receptionists and voice agents for businesses across India.";
 
 export const metadata: Metadata = {
-  title: { absolute: "About MENINGES LABS — Digital Engineering & Growth Partner" },
-  description: pageDescription,
-  alternates: { canonical: "/about" },
+  title: { absolute: title },
+  description,
+  alternates: { canonical: path },
   openGraph: {
-    type: "website",
-    siteName: "MENINGES LABS",
-    locale: "en_IN",
-    title: "About MENINGES LABS — Digital Engineering & Growth Partner",
-    description: pageDescription,
-    url: pageUrl,
-    images: [{ url: shareImage, width: 1200, height: 630, alt: "MENINGES LABS — digital engineering and growth partner" }],
+    title,
+    description,
+    url: path,
+    images: [{ url: "/images/meninges-labs-voice-ai-social-preview.png", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", title: "About MENINGES LABS", description: pageDescription, images: [shareImage] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/meninges-labs-voice-ai-social-preview.png"] },
 };
 
-const problems = [
-  { title: "Fragmented digital work", body: "A website, search, paid media and automation are often treated as separate projects. The gaps between them become the problem." },
-  { title: "Weak digital foundations", body: "Unclear structure, slow pages and inconsistent content make every later acquisition or automation effort harder." },
-  { title: "Invisible expertise", body: "Search engines and answer engines cannot surface a business whose information is unclear, unstructured or difficult to verify." },
-  { title: "Leaky acquisition journeys", body: "Campaign traffic is wasted when the offer, landing experience, follow-up and measurement do not connect." },
-  { title: "Repetitive operations", body: "Enquiries, qualification, scheduling and follow-ups consume time that should go to higher-value work." },
-  { title: "Unclear priorities", body: "Activity without a diagnosis, sequence or measurement plan makes it difficult to know what to improve next." },
-];
-
-const capabilities = [
-  { title: "SaaS & software development", body: "Custom platforms, portals, dashboards, applications, APIs and integrations engineered around a defined operational need." },
-  { title: "Website engineering", body: "Business websites, landing pages and redesigns with clear content structure, maintainable front ends and considered performance." },
-  { title: "Applied AI solutions", body: "Assistants and agents configured around approved business information, real system availability and clear escalation paths." },
-  { title: "Intelligent automation", body: "Enquiry response, qualification, CRM updates, scheduling and follow-ups that reduce repetitive effort." },
-  { title: "Search intelligence", body: "Technical and on-page SEO, local search, content architecture, structured data, AEO and GEO." },
-  { title: "Performance marketing", body: "Campaign strategy, Meta and Google advertising, creative direction, landing experiences and measurement." },
-  { title: "Growth consulting", body: "Digital audits, customer-journey analysis, analytics and a practical sequence of priorities." },
+const principles = [
+  ["Useful before impressive", "A voice agent earns its place by handling a real call correctly, not by sounding futuristic in a demo."],
+  ["Approved information only", "The agent works from the answers, rules and limits your business has agreed to stand behind."],
+  ["A human path, always", "Transfer, callback and escalation rules are designed with the people who handle the calls today."],
+  ["Honest about the stage", "We are an emerging company. We show what is configured and tested, and we say what is still planned."],
 ];
 
 export default function AboutPage() {
-  const schema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "AboutPage",
-      "@id": `${pageUrl}#page`,
-      url: pageUrl,
-      name: "About MENINGES LABS",
-      description: pageDescription,
-      isPartOf: { "@id": "https://meningeslabs.com/#website" },
-      about: { "@id": "https://meningeslabs.com/#organization" },
-      primaryImageOfPage: { "@type": "ImageObject", url: `https://meningeslabs.com${shareImage}`, width: 1200, height: 630 },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://meningeslabs.com/" },
-        { "@type": "ListItem", position: 2, name: "About", item: pageUrl },
-      ],
-    },
-  ];
-
   return (
     <main id="main">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <PageHero
-        eyebrow="About MENINGES LABS"
-        title="Engineering growth<br/>with <em>intent.</em>"
-        intro="MENINGES LABS is a digital engineering and growth partner. We connect software, applied AI, automation, search and performance around the way a business actually operates."
-        visual={<PageVisual slug="about" />}
-        meta={["Digital engineering & growth", "Hyderabad, India · Remote-first"]}
-      >
-        <p className="callout-note">
-          <Icon name="shield" size={18} />
-          <span>
-            <strong>A note on the name:</strong> MENINGES LABS is a digital engineering brand. It is not a medical
-            company and has no affiliation with the anatomical meninges.
-          </span>
-        </p>
-      </PageHero>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "AboutPage",
+              url: `https://meningeslabs.com${path}`,
+              name: title,
+              description,
+              isPartOf: { "@id": "https://meningeslabs.com/#website" },
+              about: { "@id": "https://meningeslabs.com/#organization" },
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: "https://meningeslabs.com/" },
+                { "@type": "ListItem", position: 2, name: "About", item: `https://meningeslabs.com${path}` },
+              ],
+            },
+          ]),
+        }}
+      />
 
-      <section className="section editorial-section">
-        <div className="wrap editorial-grid">
-          <div className="editorial-aside">
-            <span className="editorial-number">01</span>
-            <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Who we are</p>
-          </div>
-          <div className="editorial-body">
-            <h2 className="display section-title">A connected practice,<br/>not a list of <em>services.</em></h2>
-            <p className="section-copy">
-              MENINGES LABS combines software engineering, website development, applied AI, automation, search
-              intelligence, performance marketing and growth consulting. These are capabilities we assemble around
-              a business need — not a fixed package every client must buy.
-            </p>
-            <p className="section-copy">
-              Our work starts with the business: what it offers, who it serves, what is already in place and where
-              the friction sits. Then we scope the smallest useful system that can address the real constraint.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <Reveal>
-        <section className="section problem-section">
-          <div className="wrap">
-            <SectionHead
-              eyebrow="The problems"
-              title="Growth breaks between<br/>the <em>pieces.</em>"
-              body="Most digital problems are not caused by one missing tool. They appear in the gaps between strategy, engineering, discovery, conversion and operations."
+      <VoiceHero
+        eyebrow="About"
+        title={<>A small team building a <em>more useful voice layer</em> for Indian business.</>}
+        intro="Meninges Labs is an India-focused technology startup working on multilingual AI voice receptionists and voice agents. We build practical systems for the calls that keep a business moving."
+        visual={
+          <figure className="ml-founder">
+            <Image
+              src="/brand-assets/photography/aakif-founder-meninges-labs-portrait.jpg"
+              alt="Aakif, founder of Meninges Labs"
+              width={480}
+              height={640}
+              sizes="(max-width: 900px) 80vw, 380px"
+              priority
             />
-            <div className="problem-grid">
-              {problems.map((problem, index) => (
-                <article key={problem.title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{problem.title}</h3>
-                  <p>{problem.body}</p>
-                </article>
-              ))}
+            <figcaption>
+              <b>Aakif</b>
+              <span>Founder &amp; AI Product Developer</span>
+            </figcaption>
+          </figure>
+        }
+        label="Founder"
+      />
+
+      <section className="ml-section ml-solution">
+        <div className="ml-wrap ml-split">
+          <div>
+            <p className="ml-kicker">Why voice</p>
+            <h2 className="ml-h2">The phone is still where intent arrives.</h2>
+            <p className="ml-lede">
+              A website can explain the business. A form can collect a request. But many customers still pick up the
+              phone when the decision matters. When nobody answers, the enquiry does not wait — it calls someone else.
+            </p>
+            <p className="ml-lede">
+              We focus on that moment: a real conversation, in a language the caller is comfortable in, handled with
+              approved information and a clear next step.
+            </p>
+          </div>
+          <div className="ml-missed" aria-label="Why voice conversations matter">
+            <div className="ml-missed-top">
+              <span>Why this focus</span>
+              <small>Our view</small>
             </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <section className="section editorial-section is-warm">
-        <div className="wrap editorial-grid">
-          <div className="editorial-aside">
-            <span className="editorial-number">02</span>
-            <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />Why we exist</p>
-          </div>
-          <div className="editorial-body">
-            <h2 className="display section-title">Technology should<br/>serve the <em>business.</em></h2>
-            <p className="section-copy">
-              Digital growth is often sold as disconnected deliverables: a website here, a campaign there, a
-              chatbot added later. That approach creates activity without a system.
-            </p>
-            <p className="section-copy">
-              MENINGES LABS exists to connect those pieces. Technology should answer a business problem, fit the
-              way a team works and remain understandable after launch. The goal is a clearer path from visibility
-              to enquiry, from enquiry to customer, and from repetitive work to reliable operations.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section capability-list-section">
-        <div className="wrap">
-          <SectionHead
-            eyebrow="Our capabilities"
-            title="Seven disciplines.<br/>One <em>connected system.</em>"
-            body="Each capability can stand alone where that is the right scope. Their value increases when they are designed to work together."
-          />
-          <div className="capability-list">
-            {capabilities.map((capability, index) => (
-              <article key={capability.title}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <h3>{capability.title}</h3>
-                <p>{capability.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section principle-section">
-        <div className="wrap">
-          <SectionHead
-            eyebrow="How it connects"
-            title="Build. Acquire. Convert.<br/>Automate. <em>Optimise.</em>"
-            body="A digital foundation makes the business understandable. Search and paid media create relevant attention. Landing experiences and follow-up turn attention into conversations. Automation keeps the repetitive parts consistent. Measurement shows what deserves the next investment."
-          />
-          <div className="principle-rail">
-            {["Build", "Acquire", "Convert", "Automate", "Optimise"].map((principle, index) => (
-              <div key={principle}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <b>{principle}</b>
+            {[
+              ["Calls carry intent", "A caller has already decided to act. The response should not feel like a form."],
+              ["Language changes trust", "People explain a problem more clearly in the language they think in."],
+              ["The handoff matters", "A good answer is wasted if the record never reaches the team that acts on it."],
+            ].map(([heading, copy], index) => (
+              <div className="ml-missed-row" key={heading}>
+                <span className="ml-missed-time">{String(index + 1).padStart(2, "0")}</span>
+                <span><b>{heading}</b><small>{copy}</small></span>
+                <Icon name="check" size={15} />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <Statement
-        quote="“The Architecture of Autopilot” is our name for connected digital systems: engineering, discovery, conversion and operations designed to work together. It is an ambition, not a promise that a business runs without people or oversight."
-        attribution="Our operating philosophy"
-        variant="orange"
-      />
-
-      <section className="section founder-link-section">
-        <div className="wrap founder-link">
-          <div>
-            <p className="eyebrow"><span className="eyebrow-dot" aria-hidden="true" />The person behind it</p>
-            <h2 className="display section-title">Built with a founder&rsquo;s<br/><em>hands on it.</em></h2>
-            <p className="section-copy">
-              MENINGES LABS was founded by Aakif, who serves as Founder and AI Product Developer. His work centres
-              on software products, applied AI, automation and practical digital systems.
+      <section className="ml-section ml-capabilities">
+        <div className="ml-wrap">
+          <div className="ml-section-head">
+            <div>
+              <p className="ml-kicker">How we work</p>
+              <h2 className="ml-h2">Four principles we do not want to trade away.</h2>
+            </div>
+            <p className="ml-lede">
+              These are operating constraints, not brand values on a wall. They shape what we agree to build and how
+              the agent behaves.
             </p>
-            <Link className="btn btn-dark" href="/founder">Visit the Founder&rsquo;s Desk <Icon name="arrow-up-right" size={17} /></Link>
           </div>
-          <div className="founder-link-card">
-            <img src="/brand-assets/photography/aakif-founder-meninges-labs-portrait.jpg" alt="Aakif, founder and AI product developer at MENINGES LABS" width="480" height="640" loading="lazy" />
-            <span>Aakif · Founder &amp; AI Product Developer</span>
+          <div className="ml-grid-2">
+            {principles.map(([heading, copy], index) => (
+              <div className="ml-capability-row" key={heading}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{heading}</h3>
+                  <p>{copy}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <FAQSection groups={["About Meninges Labs"]} id="faq" />
-      <ClosingCTA />
+      <section className="ml-section ml-solution">
+        <div className="ml-wrap ml-split">
+          <figure className="ml-quote">
+            <blockquote>
+              “The useful version of voice AI is not the one that can say anything. It is the one that knows what it
+              should do, when to ask, and when to hand the conversation to a person.”
+            </blockquote>
+            <figcaption>
+              <b>Aakif</b>
+              <span>Founder, Meninges Labs</span>
+            </figcaption>
+          </figure>
+          <div>
+            <p className="ml-kicker">The company</p>
+            <h2 className="ml-h2">Registered in India. Built from Hyderabad.</h2>
+            <p className="ml-lede">
+              Meninges Labs is an emerging startup, registered as a micro, small and medium enterprise. We work with
+              businesses across India and scope each voice deployment around the systems and call flows already in
+              place.
+            </p>
+            <p className="ml-lede">
+              We do not publish client logos, ratings or performance numbers we cannot support. The work should speak
+              through a tested call flow, not a claim on a page.
+            </p>
+            <Link className="ml-link" href="/contact">
+              Talk to us <Icon name="arrow-up-right" size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="ml-section ml-credibility">
+        <div className="ml-wrap">
+          <CompanyStrip />
+          <p className="ml-note">
+            {company.udyamLine}. This registration identifies the business entity and does not constitute government
+            certification, approval or endorsement of the product.
+          </p>
+        </div>
+      </section>
+
+      <VoiceCTA />
     </main>
   );
 }
